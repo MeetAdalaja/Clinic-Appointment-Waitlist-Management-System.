@@ -3,6 +3,10 @@ import swaggerUi from 'swagger-ui-express'
 import pool from './config/db'
 
 import swaggerDocument from '../swagger.json'
+import { errorHandler } from "./middlewares/error.middleware"
+
+import customerRoutes from './routes/customer.routes'
+
 
 const app = express()
 
@@ -25,8 +29,13 @@ app.get('/api/health', async (req, res) => {
     }
 })
 
+app.use('/api/customers', customerRoutes)
 
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))
+
+app.use(errorHandler)
+
+
 
 export default app;
