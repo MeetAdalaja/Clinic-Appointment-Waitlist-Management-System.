@@ -6,6 +6,7 @@ import swaggerDocument from '../swagger.json'
 import { errorHandler } from "./middlewares/error.middleware"
 
 import customerRoutes from './routes/customer.routes'
+import practitionerRoutes from './routes/practitioner.routes'
 
 
 const app = express()
@@ -30,6 +31,7 @@ app.get('/api/health', async (req, res) => {
 })
 
 app.use('/api/customers', customerRoutes)
+app.use('/api/practitioners', practitionerRoutes)
 
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))

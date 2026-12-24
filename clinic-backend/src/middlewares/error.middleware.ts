@@ -7,10 +7,19 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
         return next(err);
     }
 
+    // Duplicate email
     if (err.code === '23505'){
         res.status(409).json({
             message: 'Customer email already exists'
         })
+    }
+
+    // Invalid UUID
+    if (err.code === '22P02') {
+        res.status(400).json({
+            message: 'Invalid customer ID'
+        });
+        return;
     }
 
     // Log full error details internally
